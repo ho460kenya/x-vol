@@ -21,9 +21,9 @@
   "description": "Cross-platform system volume controller for Windows, macOS, and Linux",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yahooshiken/x-vol.git"
+    "url": "git+https://github.com/ho460kenya/x-vol.git"
   },
-  "homepage": "https://github.com/yahooshiken/x-vol#readme",
+  "homepage": "https://github.com/ho460kenya/x-vol#readme",
   "engines": {
     "node": ">=18.0.0"
   },
@@ -42,7 +42,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build": "bun build src/index.ts --outdir dist --target node --format esm && bun build src/index.ts --target node --format cjs --outfile dist/index.cjs && tsc --declaration --emitDeclarationOnly --outDir dist",
+    "build": "bun build src/index.ts --outdir dist --target node --format esm && bun build src/index.ts --target node --format cjs --outfile dist/index.cjs && tsc -p tsconfig.build.json",
     "test": "bun test",
     "lint": "biome check src/",
     "format": "biome format --write src/",
