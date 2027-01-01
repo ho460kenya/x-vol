@@ -4,7 +4,7 @@ on:
     paths:
       - .github/workflows/publish.yml
       - package.json
-      - bun.lockb
+      - bun.lock
       - tsconfig*.json
       - src/**
   release:
