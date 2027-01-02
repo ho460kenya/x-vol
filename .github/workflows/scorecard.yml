@@ -1,0 +1,61 @@
+name: Scorecard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 21 * * 0" # Monday at 06:37 JST
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/scorecard.yml
+      - mise.toml
+      - mise.lock
+
+permissions: {}
+
+concurrency:
+  group: scorecard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      issues: read
+      pull-requests: read
+      statuses: read
+    env:
+      REQUIRED_CHECKS: '["Binary-Artifacts","Dangerous-Workflow","Dependency-Update-Tool","Token-Permissions"]'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.8.0
+        with:
+          install_args: aqua:ossf/scorecard
+      - name: Scan the default branch
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          scorecard --repo="github.com/$GITHUB_REPOSITORY" \
+            --show-details --format=json --output="$RUNNER_TEMP/scorecard.json"
+      - name: Report scores and check for regressions
+        run: |
+          report="$RUNNER_TEMP/scorecard.json"
+          jq -r --argjson required "$REQUIRED_CHECKS" '
+            "## Scorecard — required checks", "",
+            "Scanned commit: `\(.repo.commit)`", "",
+            "| Check | Score | Reason |", "| --- | --- | --- |",
+            (.checks[] | select(.name as $name | $required | index($name))
+              | "| \(.name) | \(.score)/10 | \(.reason) |")
+          ' "$report" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.checks[] | "\(.name): \(.score) \(.reason)", ((.details // [])[] | "  \(.)")' "$report"
+          jq -e --argjson required "$REQUIRED_CHECKS" '
+            [$required[] as $name | select(any(.checks[]; .name == $name and .score == 10) | not) | $name]
+            | if length == 0 then true else error("Checks below 10 or missing: " + join(", ")) end
+          ' "$report"

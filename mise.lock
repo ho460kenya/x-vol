@@ -2,6 +2,21 @@
 
 lockfile_version = 3
 
+[[tools."aqua:ossf/scorecard"]]
+version = "5.7.0"
+backend = "aqua:ossf/scorecard"
+specifiers = ["5.7.0"]
+
+[tools."aqua:ossf/scorecard"."platforms.linux-x64"]
+checksum = "sha256:3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3"
+url = "https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/ossf/scorecard/releases/assets/766054941"
+
+[tools."aqua:ossf/scorecard"."platforms.macos-arm64"]
+checksum = "sha256:5b9d68508787a16edadabc9559743d0ef8388b730dbccaaf3052788947050202"
+url = "https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/ossf/scorecard/releases/assets/766054938"
+
 [[tools."github:betterleaks/betterleaks"]]
 version = "2.0.3"
 backend = "github:betterleaks/betterleaks"

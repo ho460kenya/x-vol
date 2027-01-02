@@ -1,3 +1,4 @@
 [tools]
+"aqua:ossf/scorecard" = "5.7.0"
 "github:betterleaks/betterleaks" = "2.0.3"
 lefthook = "2.3.3"
