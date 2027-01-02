@@ -5,6 +5,7 @@ on:
       - .github/workflows/publish.yml
       - package.json
       - bun.lock
+      - bunfig.toml
       - tsconfig*.json
       - src/**
   release:
