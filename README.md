@@ -154,6 +154,17 @@ Built with modern tools:
 - **Linting & Formatting**: biome
 - **Testing**: bun test
 
+### Pre-commit secret scan
+
+With [mise](https://mise.jdx.dev/) on your PATH, run these commands once per clone:
+
+```bash
+mise install --locked
+mise exec --locked -- lefthook install
+```
+
+Betterleaks scans staged changes and blocks the commit if it detects a secret.
+
 ### Building
 
 ```bash
