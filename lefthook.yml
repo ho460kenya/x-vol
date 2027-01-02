@@ -1,0 +1,4 @@
+pre-commit:
+  commands:
+    secret-scan:
+      run: git diff --cached --no-color --no-ext-diff -U0 | mise exec --locked -- betterleaks stdin --redact --no-banner
